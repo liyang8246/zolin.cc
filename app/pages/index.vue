@@ -42,7 +42,7 @@ useSeoMeta({
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <p class="font-bold w-20">
+          <p class="font-bold w-24">
             Languages
           </p>
           <Badge
@@ -62,7 +62,7 @@ useSeoMeta({
           />
         </div>
         <div class="flex items-center gap-2">
-          <p class="font-bold w-20">
+          <p class="font-bold w-24">
             Tech Stack
           </p>
           <Badge
@@ -87,7 +87,7 @@ useSeoMeta({
           />
         </div>
         <div class="flex items-center gap-2">
-          <p class="font-bold w-20">
+          <p class="font-bold w-24">
             Dev Tools
           </p>
           <Badge
