@@ -66,6 +66,9 @@ export default defineNuxtConfig({
   future: {
     compatibilityVersion: 5,
   },
+  experimental: {
+    staticRoutes: true,
+  },
   compatibilityDate: '2026-10-16',
   hub: {
     db: {

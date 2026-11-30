@@ -43,3 +43,7 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   vue-demi: true
+
+minimumReleaseAgeExclude:
+  - fast-shuffle@7.0.0
+  - pcg@4.1.0
