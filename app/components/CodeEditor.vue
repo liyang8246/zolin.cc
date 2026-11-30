@@ -44,9 +44,8 @@ onMounted(async () => {
       }),
       EditorView.editable.of(!readonly),
       EditorView.updateListener.of((update) => {
-        if (update.docChanged && !readonly) {
+        if (update.docChanged && !readonly)
           model.value = update.state.doc.toString()
-        }
       }),
     ],
   })

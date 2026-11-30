@@ -1,17 +1,8 @@
 <script lang="ts" setup>
-const { data: posts } = await useAsyncData(async () => {
-  const items = await queryCollection('posts')
-    .select('title', 'tags', 'hash', 'date')
-    .order('date', 'DESC')
-    .all()
-  items.forEach((item) => {
-    item.tags = item.tags || []
-  })
-  return items
-}, { default: () => [] })
+const { data: posts } = await useFetch('/api/posts', { default: () => [] })
 
 const postsByYear = computed(() => {
-  const grouped = new Map<string, any[]>()
+  const grouped = new Map<string, typeof posts.value>()
   posts.value.forEach((post) => {
     const year = post.date.slice(0, 4)
     grouped.set(year, [...(grouped.get(year) || []), post])

@@ -1,12 +1,10 @@
 <script lang="ts" setup>
 const { data: quote } = await useAsyncData('quote', () => Promise.resolve(randQuote()))
 
-const { data: recentPosts } = await useAsyncData('recent-posts', () =>
-  queryCollection('posts')
-    .select('title', 'date', 'tags', 'hash')
-    .order('date', 'DESC')
-    .limit(2)
-    .all())
+const { data: recentPosts } = await useFetch('/api/posts', {
+  query: { limit: 2 },
+  default: () => [],
+})
 
 useSeoMeta({
   description: '欢迎来到 Zolin Lee 的个人博客. 全栈开发者和电子爱好者, 分享关于 Rust、Python、TypeScript 和技术的思考.',
@@ -63,7 +61,7 @@ useSeoMeta({
         </div>
         <div class="flex items-center gap-2">
           <p class="font-bold w-24">
-            Tech Stack
+            TechStack
           </p>
           <Badge
             icon="material-icon-theme:tauri"
@@ -88,7 +86,7 @@ useSeoMeta({
         </div>
         <div class="flex items-center gap-2">
           <p class="font-bold w-24">
-            Dev Tools
+            DevTools
           </p>
           <Badge
             icon="material-icon-theme:vscode"

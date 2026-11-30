@@ -1,14 +1,5 @@
 <script lang="ts" setup>
-const { data: jots } = await useAsyncData(async () => {
-  const items = await queryCollection('jots')
-    .select('title', 'tags', 'hash', 'date')
-    .order('date', 'DESC')
-    .all()
-  items.forEach((item) => {
-    item.tags = item.tags || []
-  })
-  return items
-}, { default: () => [] })
+const { data: jots } = await useFetch('/api/jots', { default: () => [] })
 
 useSeoMeta({
   title: 'Zolin | Jots',

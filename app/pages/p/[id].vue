@@ -1,14 +1,9 @@
 <script lang="ts" setup>
-const route = useRoute()
-const { data } = await useAsyncData(route.fullPath, async () => {
-  const post = await queryCollection('posts').where('hash', '=', route.params.id).first()
-  const jot = await queryCollection('jots').where('hash', '=', route.params.id).first()
-  return jot ?? post
-}, { default: () => null })
+const route = useRoute('p-id')
+const { data } = await useFetch(() => `/api/pages/${route.params.id}`)
 
-if (!data.value) {
+if (!data.value)
   throw createError({ status: 404, statusText: 'Page Not Found' })
-}
 
 useHead({
   title: data.value?.title ? `${data.value.title} | Zolin` : 'Zolin\'s blog',
